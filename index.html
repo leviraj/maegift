@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Messages">
+<title>Messages</title>
+<link rel="apple-touch-icon" id="touchIcon" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="normal">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="lights" aria-hidden="true"></div>
+
+<div id="app">
+  <section id="list" aria-label="Home">
+    <header class="top big">
+      <div class="hi"><h1 id="hello">Hi</h1><small id="today"></small></div>
+      <button id="listReset" class="text-btn" type="button">Reset</button>
+    </header>
+    <div id="home">
+      <article id="hero"></article>
+      <div id="advent" aria-label="Days"></div>
+      <h3 class="sec">Chats</h3>
+      <div id="rows"></div>
+    </div>
+    <div id="mfeed" hidden></div>
+    <nav id="tabs"><button type="button" data-tab="chats" class="on">Home</button><button type="button" data-tab="moments">Moments<i id="momDot" hidden></i></button></nav>
+  </section>
+
+  <section id="chat" aria-label="Conversation">
+    <header class="top">
+      <button id="back" class="icon-btn" type="button" aria-label="Back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button id="peer" class="peer" type="button"><span id="peerAv"></span><span class="titles"><b id="peerName"></b><small id="peerSub"></small></span></button>
+    </header>
+    <main id="feed" role="log" aria-live="polite"></main>
+    <div id="dock"></div>
+  </section>
+
+  <section id="profile" aria-label="Profile"><div class="scrim" id="scrim"></div><div class="sheet" id="sheetBody"></div></section>
+</div>
+
+<div id="toasts"></div>
+<div id="splash"><div><p id="splashSub"></p><h2 id="splashTitle"></h2><button id="splashGo" class="btn" type="button" hidden>Continue</button></div></div>
+<section id="finale" aria-label="Final note"><div class="fin-in"><p id="finSub"></p><h2 id="finTitle"></h2><div id="finLines"></div><p id="finSign"></p><button id="finClose" class="btn" type="button">Close</button></div></section>
+<div id="wait"><div><p>Something special starts on</p><h2 id="waitDate"></h2><div id="waitCd" class="cd"></div><p class="hint">Come back then 💜</p></div></div>
+
+<section id="stage" aria-label="Song scene">
+  <canvas id="stCanvas"></canvas>
+  <button id="stClose" class="text-btn" type="button">✕ Close</button>
+  <p id="stNote" class="stage-note"></p>
+  <div class="stage-ctl"><button id="stPlay" class="st-play" type="button" aria-label="Pause">❚❚</button><div id="stBar"><i id="stFill"></i></div><span id="stTime">0:00</span></div>
+</section>
+<section id="letter" aria-label="Letter">
+  <div id="hearts" aria-hidden="true"></div>
+  <button id="lclose" class="text-btn" type="button">Close</button>
+  <button id="envelope" class="envelope" type="button" aria-label="Open the letter"><span class="e-back"></span><span class="e-paper"></span><span class="e-front"></span><span class="e-flap"></span><span class="e-seal">💜</span></button>
+  <p class="tap">Tap to open</p>
+  <article id="paper" class="paper"><div id="ptext"></div><p id="sign" class="sign"></p></article>
+  <div id="lact"><button id="lreplay" class="btn" type="button">Replay</button></div>
+</section>
+<noscript><p style="padding:20px;color:#eee">This app needs JavaScript.</p></noscript>
+<script src="story.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
